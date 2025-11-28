@@ -7,6 +7,8 @@ import Gender from "./Gender.js";
 import Discount from "./Discount.js";
 import Order from "./Order.js";
 import OrderItem from "./OrderItem.js";
+import User from "./User.js";
+import Client from "./Client.js";
 import sequelize from "../config/db.js";
 
 // ===== PRODUCT RELATIONS =====
@@ -35,6 +37,12 @@ OrderItem.belongsTo(Order, { foreignKey: "orderId" });
 
 OrderItem.belongsTo(Product, { foreignKey: "productId" });
 Product.hasMany(OrderItem, { foreignKey: "productId" });
+
+Order.belongsTo(User, { foreignKey: "userId" });
+User.hasMany(Order, { foreignKey: "userId" });
+
+Order.belongsTo(Client, { foreignKey: "clientId" });
+Client.hasMany(Order, { foreignKey: "clientId" });
 
 // Export everything
 export {
